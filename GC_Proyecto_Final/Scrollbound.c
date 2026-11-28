@@ -215,9 +215,9 @@ int main(void)
         // --- Entradas de la ciudad: al final de cada avenida, pegadas al borde del mundo.
         //     El jugador no puede pasar de los limites del mundo, asi que al llegar al borde siempre toca la zona.
         { { 1100,    0, 200,  60 }, ORANGE, "Salida norte: Bosque",    ZONA_NORTE, { 750, 955 } },
-        { { 1100, 1540, 200,  60 }, ORANGE, "Salida sur: Zona nevada", ZONA_SUR, { 0, 0 } },
+        { { 1100, 1540, 200,  60 }, ORANGE, "Salida sur: Zona nevada", ZONA_SUR, { 780, 85 } },
         { { 2340,  700,  60, 200 }, ORANGE, "Salida este: Volcan",     ZONA_ESTE, { 75, 790 } },
-        { {    0,  700,  60, 200 }, ORANGE, "Salida oeste: Puerto",    ZONA_OESTE, { 0, 0 } },
+        { {    0,  700,  60, 200 }, ORANGE, "Salida oeste: Puerto",    ZONA_OESTE, { 1075, 730 } },
     };
     const int nz = sizeof(zonasin) / sizeof(zonasin[0]);
 
@@ -408,23 +408,77 @@ int main(void)
 
     // ===== ZONA OESTE ( x , mas grande que la ventana) =====
     Edificio edificiosZonaOeste[] = {
+        //Agua con colision
+        { { 175, 240, 585, 1120 }, (Color){ 15, 125, 195, 255 }, "Agua"}, 
 
+        //Patas del muelle
+        { { 170, 600, 650, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Superior"}, 
+        { { 170, 980, 650, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Inferior"}, 
+
+        //Almacenes del muelle
+        { { 540, 340, 220, 150 }, (Color){ 145, 25, 30, 255 }, "Almacen Norte"}, 
+        { { 600, 720, 160, 150 }, (Color){ 145, 25, 30, 255 }, "Almacen Sur"}, 
+
+        //Barriles 
+        { { 230, 515, 45, 45 }, (Color){ 111, 78, 55, 255 }, "Barril Muelle Sup."}, 
+        { { 230, 895, 45, 45 }, (Color){ 111, 78, 55, 255 }, "Barril Muelle Inf 1"}, 
+        { { 340, 895, 45, 45 }, (Color){ 111, 78, 55, 255 }, "Barril Muelle Inf 2"}, 
     };
     const int nZonaOeste = sizeof(edificiosZonaOeste) / sizeof(edificiosZonaOeste[0]);
 
     Edifico decoracionZonaOeste[] = {
+        //Suelo de ladrillo del puerto
+        { { 760, 0, 440, 1600 }, (Color){ 120, 122, 126, 255 }, "Suelo de Ladrillo"}, 
 
+        //Agua sin colision 
+        { { 120, 240, 640, 1120 }, (Color){ 20, 155, 235, 255 }, "Agua sin colision"},
+
+        //Muelles
+        { { 170, 490, 650, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Superior"},
+        { { 170, 870, 650, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Inferior"},
     };
     const int nDecoZonaOeste = sizeof(decoracionZonaOeste) / sizeof(decoracionZonaOeste[0]);
 
     // ===== ZONA SUR ( x , mas grande que la ventana) =====
     Edificio edificiosZonaSur[] = {
+        // Carpas
+        { {  220, 120, 220, 110 }, (Color){ 20, 145, 225, 255}, "Carpa Oeste 1"},
+        { {  140, 270,  90, 160 }, (Color){ 20, 145, 225, 255}, "Carpa Oeste 2"},
+        { {  460, 270,  90, 160 }, (Color){ 20, 145, 225, 255}, "Carpa Oeste 3"},
+        { { 1140, 120, 220, 110 }, (Color){ 20, 145, 225, 255}, "Carpa Este 1"},
+        { { 1040, 220,  90, 150 }, (Color){ 20, 145, 225, 255}, "Carpa Este 2"},
+        { { 1380, 270,  80,  80 }, (Color){ 20, 145, 225, 255}, "Carpa Este 3"},
 
+        // Hogueras
+        { {  320, 300, 80, 80 }, (Color){ 245, 125, 30, 255}, "Hoguera 1"},
+        { { 1180, 270, 80, 80 }, (Color){ 245, 125, 30, 255}, "Hoguera 2"},
+
+        // Dianas
+        { { 180, 760, 40, 60 }, (Color){ 215,  35,  35, 255}, "Diana 1"},
+        { { 180, 880, 40, 60 }, (Color){ 215,  35,  35, 255}, "Diana 2"},
+
+        // Muñecos
+        { { 730, 840, 40, 40 }, (Color)BLACK, "Muñeco 1"},
+        { { 850, 840, 40, 40 }, (Color)BLACK, "Muñeco 2"},
+
+        // Armas y Escudos
+        { { 1020, 760, 90, 200 }, (Color){ 245, 165, 185, 255 }, "Armas"},
+        { { 1140, 760, 90, 200 }, (Color){ 150,  65, 165, 255 }, "Escudos"},
+
+        // Leños
+        { { 1260, 760, 90, 200 }, (Color){ 165, 105,  65, 255}, "Leños A"},
+        { { 1380, 760, 80, 200 }, (Color){ 165, 105,  65, 255}, "Leños B"},
     };
     const int nZonaSur = sizeof(edificiosZonaSur) / sizeof(edificiosZonaSur[0]);
 
     Edifico decoracionZonaSur[] = {
+        // Camino Horizontal
+        { { 60, 440, 1480, 240 }, (Color){ 110, 112, 118, 255}, "Camino Horizontal"},
+        { { 680, 60, 240, 380 }, (Color){ 110, 112, 118, 255}, "Camino Vertical"},
 
+        // Campos/Zonas de entrenamiento
+        { { 270, 760, 320, 210 }, (Color){ 195, 198, 204, 255}, "Campo Tiro"},
+        { { 650, 760, 320, 210 }, (Color){ 195, 198, 204, 255}, "Campo Central"},
     };
     const int nDecoZonaSur = sizeof(decoracionZonaSur) / sizeof(decoracionZonaSur[0]);
 
@@ -482,19 +536,25 @@ int main(void)
         
     ZonaIn zonasinZonaOeste[] = {
         // Arriba -> Zona Norte
+        { { 760, 0, 260, 60 }, YELLOW, "Salida Norte", ZONA_NORTE, { 85, 530 } },
 
-        // Abajo -> Zona Sur 
+        // Abajo -> Zona Sur
+        { { 1140, 620, 60, 260 }, YELLOW, "Salida Sur", ZONA_SUR, { 85, 780 } }, 
 
         // Derecha -> Zona Ciudad
+        { { 760, 1540, 260, 60 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 580, 85 } },
     };
     const int nzZonaOeste = sizeof(zonasinZonaOeste) / sizeof(zonasinZonaOeste[0]);
 
     ZonaIn zonasinZonaSur[] = {
         // Arriba -> Ciudad
+        { {  680,   0, 240,  60}, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 1180, 1475 } },
 
         // Izquierda -> Zona Oeste
+        { {    0, 400,  60, 320}, YELLOW, "Salida Oeste", ZONA_OESTE, { 870, 1475 } },
 
         // Derecha -> Zona Este
+        { { 1540, 400,  60, 320}, YELLOW, "Salida Este", ZONA_ESTE, { 580, 1475 } },
     };
     const int nzZonaSur = sizeof(zonasinZonaSur) / sizeof(zonasinZonaSur[0]);
 
@@ -516,11 +576,11 @@ int main(void)
                           edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada},
         [ZONA_TIENDA] = { ZONA_TIENDA, "Interior de la Tienda", 1200, 700, (Color){ 120, 90, 60, 255 },
                           edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda},
-        [ZONA_ESTE] = { ZONA_ESTE, "Zona Este", 1200,  1600, (Color)ORANGE,
+        [ZONA_ESTE] = { ZONA_ESTE, "Zona Este", 1200,  1600, (Color){ 185, 185, 185, 255},
                         edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste},
-        [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1200, (Color)GREEN,
+        [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1200, (Color){ 170, 225, 45, 255},
                         edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaEste, zonasinZonaNorte, nzZonaNorte},
-        [ZONA_OESTE] = {ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color)YELLOW,
+        [ZONA_OESTE] = {ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){235, 222, 168, 255 },
                         edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste},
         [ZONA_SUR] = {ZONA_SUR, "Zona Sur", 1600, 1200, (Color)WHITE,
                       edificiosZonaSur, nZonaSu, decoracionZonaSur, nDecoZonaSur, zonaisZonaSur, nzZonaSur},     
