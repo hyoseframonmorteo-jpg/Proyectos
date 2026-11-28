@@ -371,32 +371,32 @@ int main(void)
     // ===== ZONA NORTE ( x , mas grande que la ventana) =====
     Edificio edificiosZonaNorte[] = {
         // ---Cuadrante Superior Izquierdo (4 parcelas 2x2)---
-        { { 130, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 1
-        { { 375, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 2
-        { { 130, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 3
-        { { 375, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 4
+        { { 130, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Izq. 1
+        { { 375, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Izq. 2
+        { { 130, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Izq. 3
+        { { 375, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Izq. 4
 
         // ---Cuadrante Superior Derecho (4 parcelas 2x2)---
-        { { 1050, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 1
-        { { 1295, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 2
-        { { 1050, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 3
-        { { 1295, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 4
+        { { 1050, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Der. 1
+        { { 1295, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Der. 2
+        { { 1050, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Der. 3
+        { { 1295, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Sup. Der. 4
 
         // ---Cuadrante Inferior Izquierdo (4 parcelas 2x2)---
-        { { 130, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 1
-        { { 375, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 2
-        { { 130, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 3
-        { { 375, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 4
+        { { 130, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Izq. 1
+        { { 375, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Izq. 2
+        { { 130, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Izq. 3
+        { { 375, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Izq. 4
 
         // ---Cuadrante Inferior Derecho (4 parcelas 2x2)---
-        { { 1050, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 1
-        { { 1295, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 2
-        { { 1050, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 3
-        { { 1295, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 4
+        { { 1050, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Der. 1
+        { { 1295, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Der. 2
+        { { 1050, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Der. 3
+        { { 1295, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL}, // Cultivos Inf. Der. 4
     };
     const int nZonaNorte = sizeof(edificiosZonaNorte) / sizeof(edificiosZonaNorte[0]);
 
-    Edifico decoracionZonaNorte[] = {
+    Edificio decoracionZonaNorte[] = {
         // Camino Horizontal central
         { { 60, 420, 1480, 260 }, (Color){ 245, 130, 35, 255 }, "Camino Horizontal"}, 
 
@@ -426,7 +426,7 @@ int main(void)
     };
     const int nZonaOeste = sizeof(edificiosZonaOeste) / sizeof(edificiosZonaOeste[0]);
 
-    Edifico decoracionZonaOeste[] = {
+    Edificio decoracionZonaOeste[] = {
         //Suelo de ladrillo del puerto
         { { 760, 0, 440, 1600 }, (Color){ 120, 122, 126, 255 }, "Suelo de Ladrillo"}, 
 
@@ -471,7 +471,7 @@ int main(void)
     };
     const int nZonaSur = sizeof(edificiosZonaSur) / sizeof(edificiosZonaSur[0]);
 
-    Edifico decoracionZonaSur[] = {
+    Edificio decoracionZonaSur[] = {
         // Camino Horizontal
         { { 60, 440, 1480, 240 }, (Color){ 110, 112, 118, 255}, "Camino Horizontal"},
         { { 680, 60, 240, 380 }, (Color){ 110, 112, 118, 255}, "Camino Vertical"},
@@ -579,11 +579,11 @@ int main(void)
         [ZONA_ESTE] = { ZONA_ESTE, "Zona Este", 1200,  1600, (Color){ 185, 185, 185, 255},
                         edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste},
         [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1200, (Color){ 170, 225, 45, 255},
-                        edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaEste, zonasinZonaNorte, nzZonaNorte},
+                        edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaNorte, zonasinZonaNorte, nzZonaNorte},
         [ZONA_OESTE] = {ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){235, 222, 168, 255 },
                         edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste},
         [ZONA_SUR] = {ZONA_SUR, "Zona Sur", 1600, 1200, (Color)WHITE,
-                      edificiosZonaSur, nZonaSu, decoracionZonaSur, nDecoZonaSur, zonaisZonaSur, nzZonaSur},     
+                      edificiosZonaSur, nZonaSur, decoracionZonaSur, nDecoZonaSur, zonasinZonaSur, nzZonaSur},     
     };
     int zonaActual = ZONA_CIUDAD;                 // en que zona esta el jugador ahora
     const NodoMapa *nodo = &mapa[zonaActual];     // la zona actual: todo el Update y el Draw usan esto
