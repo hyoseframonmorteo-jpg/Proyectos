@@ -38,6 +38,9 @@ typedef enum IdZona {
     ZONA_POSADA,
     ZONA_TIENDA,
     ZONA_ESTE,
+    ZONA_NORTE,
+    ZONA_OESTE,
+    ZONA_SUR,
     TOTAL_ZONAS          // siempre al final: como cuenta desde 0, su valor es la cantidad de zonas
 } IdZona;
 
@@ -211,10 +214,10 @@ int main(void)
 
         // --- Entradas de la ciudad: al final de cada avenida, pegadas al borde del mundo.
         //     El jugador no puede pasar de los limites del mundo, asi que al llegar al borde siempre toca la zona.
-        { { 1100,    0, 200,  60 }, ORANGE, "Salida norte: Bosque",    ZONA_NINGUNA, { 0, 0 } },
-        { { 1100, 1540, 200,  60 }, ORANGE, "Salida sur: Zona nevada", ZONA_NINGUNA, { 0, 0 } },
+        { { 1100,    0, 200,  60 }, ORANGE, "Salida norte: Bosque",    ZONA_NORTE, { 0, 0 } },
+        { { 1100, 1540, 200,  60 }, ORANGE, "Salida sur: Zona nevada", ZONA_SUR, { 0, 0 } },
         { { 2340,  700,  60, 200 }, ORANGE, "Salida este: Volcan",     ZONA_ESTE, { 80, 795 } },
-        { {    0,  700,  60, 200 }, ORANGE, "Salida oeste: Puerto",    ZONA_NINGUNA, { 0, 0 } },
+        { {    0,  700,  60, 200 }, ORANGE, "Salida oeste: Puerto",    ZONA_OESTE, { 0, 0 } },
     };
     const int nz = sizeof(zonasin) / sizeof(zonasin[0]);
 
@@ -248,7 +251,7 @@ int main(void)
     };
     const int nDecoGremio = sizeof(decoracionGremio) / sizeof(decoracionGremio[0]);
 
-    // ===== ZONA 2: INTERIOR DE LA Casa (1200 x 700, mas chica que la ventana) =====
+    // ===== ZONA 3: INTERIOR DE LA Casa (1200 x 700, mas chica que la ventana) =====
     Edificio edificiosCasa[] = {
         // Parte superior e izquierda (Cocina)
         { {  0,   0, 580,  85 }, DARKBROWN, "Muebles cocina" },
@@ -275,6 +278,7 @@ int main(void)
     };
     const int nDecoCasa = sizeof(decoracionCasa) / sizeof(decoracionCasa[0]);
 
+    // ===== ZONA 4: INTERIOR DE LA Posada (1200 x 700, mas chica que la ventana) =====
     Edificio edificiosPosada[] = {
         // Muros superiores (izquierda y derecha)
         { {   0,   0, 380, 220 }, DARKGRAY,  "Muro Izquierdo" },
@@ -303,6 +307,7 @@ int main(void)
     };
     const int nDecoPosada = sizeof(decoracionPosada) / sizeof(decoracionPosada[0]);
 
+    // ===== ZONA 5: INTERIOR DE LA Tienda (1200 x 700, mas chica que la ventana) =====
     Edificio edificiosTienda[] = {
         // Zona superior: bloque vertical y mostrador horizontal
         { {  430,   0,  60, 190 }, DARKBROWN, "Bloque Superior" },
@@ -321,6 +326,7 @@ int main(void)
     };
     const int nDecoTienda = sizeof(decoracionTienda) / sizeof(decoracionTienda[0]);
 
+    // ===== ZONA ESTE (1200 x 1600, mas grande que la ventana) =====
     Edificio edificiosZonaEste[] = {
 
         { { 140, 160, 130, 90 }, DARKGRAY, "Roca Sup. Izq A" },
@@ -362,6 +368,40 @@ int main(void)
     };
     const int nDecoZonaEste = sizeof(decoracionZonaEste) / sizeof(decoracionZonaEste[0]);
 
+    // ===== ZONA NORTE ( x , mas grande que la ventana) =====
+    Edificio edificiosZonaNorte[] = {
+
+    };
+    const int nZonaNorte = sizeof(edificiosZonaNorte) / sizeof(edificiosZonaNorte[0]);
+
+    Edifico decoracionZonaNorte[] = {
+
+    };
+    const int nDecoZonaNorte = sizeof(decoracionZonaNorte) / sizeof(decoracionZonaNorte[0]);
+
+    // ===== ZONA OESTE ( x , mas grande que la ventana) =====
+    Edificio edificiosZonaOeste[] = {
+
+    };
+    const int nZonaOeste = sizeof(edificiosZonaOeste) / sizeof(edificiosZonaOeste[0]);
+
+    Edifico decoracionZonaOeste[] = {
+
+    };
+    const int nDecoZonaOeste = sizeof(decoracionZonaOeste) / sizeof(decoracionZonaOeste[0]);
+
+    // ===== ZONA SUR ( x , mas grande que la ventana) =====
+    Edificio edificiosZonaSur[] = {
+
+    };
+    const int nZonaSur = sizeof(edificiosZonaSur) / sizeof(edificiosZonaSur[0]);
+
+    Edifico decoracionZonaSur[] = {
+
+    };
+    const int nDecoZonaSur = sizeof(decoracionZonaSur) / sizeof(decoracionZonaSur[0]);
+
+    //Zonas de Interaccion
     ZonaIn zonasinGremio[] = {
         // La salida va pegada al borde inferior de la zona. Al salir, el jugador aparece en la ciudad justo debajo de la puerta del gremio
         { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255 }, "Salida del Gremio", ZONA_CIUDAD, { 460, 536 } },
@@ -398,6 +438,22 @@ int main(void)
     };
     const int nzZonaEste = sizeof(zonasinZonaEste) / sizeof(zonasinZonaEste[0]);
 
+    ZonaIn zonasinZonaNorte[] = {
+
+    };
+    const int nzZonaNorte = sizeof(zonasinZonaNorte) / sizeof(zonasinZonaNorte[0]);
+
+    ZonaIn zonasinZonaOeste[] = {
+
+    };
+    const int nzZonaOeste = sizeof(zonasinZonaOeste) / sizeof(zonasinZonaOeste[0]);
+
+    ZonaIn zonasinZonaSur[] = {
+
+    };
+    const int nzZonaSur = sizeof(zonasinZonaSur) / sizeof(zonasinZonaSur[0]);
+
+
 
 
     // ===== EL GRAFO =====
@@ -417,6 +473,12 @@ int main(void)
                           edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda},
         [ZONA_ESTE] = { ZONA_ESTE, "Zona Este", 1200,  1600, (Color)ORANGE,
                         edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste},
+        [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1200, (Color)GREEN,
+                        edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaEste, zonasinZonaNorte, nzZonaNorte},
+        [ZONA_OESTE] = {ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color)YELLOW,
+                        edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste},
+        [ZONA_SUR] = {ZONA_SUR, "Zona Sur", 1600, 1200, (Color)WHITE,
+                      edificiosZonaSur, nZonaSu, decoracionZonaSur, nDecoZonaSur, zonaisZonaSur, nzZonaSur},     
     };
     int zonaActual = ZONA_CIUDAD;                 // en que zona esta el jugador ahora
     const NodoMapa *nodo = &mapa[zonaActual];     // la zona actual: todo el Update y el Draw usan esto
