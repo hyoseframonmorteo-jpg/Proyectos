@@ -214,9 +214,9 @@ int main(void)
 
         // --- Entradas de la ciudad: al final de cada avenida, pegadas al borde del mundo.
         //     El jugador no puede pasar de los limites del mundo, asi que al llegar al borde siempre toca la zona.
-        { { 1100,    0, 200,  60 }, ORANGE, "Salida norte: Bosque",    ZONA_NORTE, { 0, 0 } },
+        { { 1100,    0, 200,  60 }, ORANGE, "Salida norte: Bosque",    ZONA_NORTE, { 750, 955 } },
         { { 1100, 1540, 200,  60 }, ORANGE, "Salida sur: Zona nevada", ZONA_SUR, { 0, 0 } },
-        { { 2340,  700,  60, 200 }, ORANGE, "Salida este: Volcan",     ZONA_ESTE, { 80, 795 } },
+        { { 2340,  700,  60, 200 }, ORANGE, "Salida este: Volcan",     ZONA_ESTE, { 75, 790 } },
         { {    0,  700,  60, 200 }, ORANGE, "Salida oeste: Puerto",    ZONA_OESTE, { 0, 0 } },
     };
     const int nz = sizeof(zonasin) / sizeof(zonasin[0]);
@@ -370,12 +370,39 @@ int main(void)
 
     // ===== ZONA NORTE ( x , mas grande que la ventana) =====
     Edificio edificiosZonaNorte[] = {
+        // ---Cuadrante Superior Izquierdo (4 parcelas 2x2)---
+        { { 130, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 1
+        { { 375, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 2
+        { { 130, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 3
+        { { 375, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Izq. 4
 
+        // ---Cuadrante Superior Derecho (4 parcelas 2x2)---
+        { { 1050, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 1
+        { { 1295, 110, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 2
+        { { 1050, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 3
+        { { 1295, 260, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Sup. Der. 4
+
+        // ---Cuadrante Inferior Izquierdo (4 parcelas 2x2)---
+        { { 130, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 1
+        { { 375, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 2
+        { { 130, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 3
+        { { 375, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Izq. 4
+
+        // ---Cuadrante Inferior Derecho (4 parcelas 2x2)---
+        { { 1050, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 1
+        { { 1295, 750, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 2
+        { { 1050, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 3
+        { { 1295, 900, 175, 100 }, (Color){ 35, 165, 75, 255 }, NULL} // Cultivos Inf. Der. 4
     };
     const int nZonaNorte = sizeof(edificiosZonaNorte) / sizeof(edificiosZonaNorte[0]);
 
     Edifico decoracionZonaNorte[] = {
+        // Camino Horizontal central
+        { { 60, 420, 1480, 260 }, (Color){ 245, 130, 35, 255 }, "Camino Horizontal"}, 
 
+        // Camino vertical superior e inferior
+        { { 660, 60, 220, 360 }, (Color){ 245, 130, 35, 255 }, "Camino Vertical Sup."},
+        { { 660, 680, 220, 340 }, (Color){ 245, 130, 35, 255 }, "Camino Vertical Inf."},
     };
     const int nDecoZonaNorte = sizeof(decoracionZonaNorte) / sizeof(decoracionZonaNorte[0]);
 
@@ -428,28 +455,46 @@ int main(void)
 
     ZonaIn zonasinZonaEste[] = {
         // Arriba -> Zona Norte
-        { {  480,    0, 240,  60 }, YELLOW, "Salida Norte",  ZONA_NINGUNA,  {  600, 1450 } }, //ZONA_NORTE
+        { {  480,    0, 240,  60 }, YELLOW, "Salida Norte",  ZONA_NORTE,   {  600, 1450 } }, // ZONA_NORTE
         // Abajo -> Zona Sur
-        { {  480, 1540, 240,  60 }, YELLOW, "Salida Sur",    ZONA_NINGUNA,    {  600,  120 } }, //ZONA_SUR
+        { {  480, 1540, 240,  60 }, YELLOW, "Salida Sur",    ZONA_SUR,     {  600,  120 } }, // ZONA_SUR
         // Izquierda -> Ciudad
-        { {    0,  740,  60, 140 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 2280,  785 } }, 
+        { {    0,  740,  60, 140 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD,  { 2280,  785 } }, // ZONA_CIUDAD
         // Derecha -> Zona IJ
-        { { 1140,  740,  60, 140 }, YELLOW, "Salida IJ",     ZONA_NINGUNA,     {  120,  810 } }, //ZONA_IJ (LA ZONA ENTRE LA ZONA ESTE Y LA ZONA DEL JEFE)
+        { { 1140,  740,  60, 140 }, YELLOW, "Salida IJ",     ZONA_NINGUNA, {  120,  810 } }, // ZONA_IJ (LA ZONA ENTRE LA ZONA ESTE Y LA ZONA DEL JEFE)
     };
     const int nzZonaEste = sizeof(zonasinZonaEste) / sizeof(zonasinZonaEste[0]);
 
     ZonaIn zonasinZonaNorte[] = {
+        // Arriba -> Zona II 
+        { {  660,   0, 220, 60 }, YELLOW, "Salida II",       ZONA_NINGUNA,  {  750,  90 } }, // ZONA_II (LA ZONA ENTRE LA ZONA NORTE Y LA ZONA DEL INVESTIGADOR)
 
+        // Abajo -> Ciudad
+        { {  660, 1020, 220, 60}, YELLOW, "Salida Ciudad",   ZONA_CIUDAD,   {  750, 940 } }, // ZONA_CIUDAD 
+
+        // Izquierda -> Zona Oeste
+        { {  0,  420,  60, 260}, YELLOW, "Salida Oeste",     ZONA_OESTE,    {   90, 525 } }, // ZONA_OESTE
+
+        // Derecha -> Zona Este
+        { { 1540, 420, 60, 260}, YELLOW, "Salida Este",      ZONA_ESTE,     { 1460, 525 } }, // ZONA ESTE
     };
     const int nzZonaNorte = sizeof(zonasinZonaNorte) / sizeof(zonasinZonaNorte[0]);
-
+        
     ZonaIn zonasinZonaOeste[] = {
+        // Arriba -> Zona Norte
 
+        // Abajo -> Zona Sur 
+
+        // Derecha -> Zona Ciudad
     };
     const int nzZonaOeste = sizeof(zonasinZonaOeste) / sizeof(zonasinZonaOeste[0]);
 
     ZonaIn zonasinZonaSur[] = {
+        // Arriba -> Ciudad
 
+        // Izquierda -> Zona Oeste
+
+        // Derecha -> Zona Este
     };
     const int nzZonaSur = sizeof(zonasinZonaSur) / sizeof(zonasinZonaSur[0]);
 
