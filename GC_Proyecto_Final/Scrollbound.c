@@ -409,11 +409,15 @@ int main(void)
     // ===== ZONA OESTE ( x , mas grande que la ventana) =====
     Edificio edificiosZonaOeste[] = {
         //Agua con colision
-        { { 175, 240, 585, 1120 }, (Color){ 15, 125, 195, 255 }, "Agua"}, 
+        { { 0,  240, 760, 250 }, (Color){ 15, 125, 195, 255 }, "Agua Arriba"},
+        { { 0,  490, 170, 145 }, (Color){ 15, 125, 195, 255 }, "Agua Izq Muelle Sup"},
+        { { 0,  635, 760, 235 }, (Color){ 15, 125, 195, 255 }, "Agua Medio"},
+        { { 0,  870, 170, 145 }, (Color){ 15, 125, 195, 255 }, "Agua Izq Muelle Inf"},
+        { { 0, 1015, 760, 345 }, (Color){ 15, 125, 195, 255 }, "Agua Abajo"}, 
 
         //Patas del muelle
-        { { 170, 600, 650, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Superior"}, 
-        { { 170, 980, 650, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Inferior"}, 
+        { { 170, 600, 590, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Superior"}, 
+        { { 170, 980, 590, 35 }, (Color){ 85, 52, 30, 255 }, "Patas Inferior"}, 
 
         //Almacenes del muelle
         { { 540, 340, 220, 150 }, (Color){ 145, 25, 30, 255 }, "Almacen Norte"}, 
@@ -431,11 +435,11 @@ int main(void)
         { { 760, 0, 440, 1600 }, (Color){ 120, 122, 126, 255 }, "Suelo de Ladrillo"}, 
 
         //Agua sin colision 
-        { { 120, 240, 640, 1120 }, (Color){ 20, 155, 235, 255 }, "Agua sin colision"},
+        { { 0, 240, 760, 1120 }, (Color){ 20, 155, 235, 255 }, "Agua sin colision"},
 
         //Muelles
-        { { 170, 490, 650, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Superior"},
-        { { 170, 870, 650, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Inferior"},
+        { { 170, 490, 590, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Superior"},
+        { { 170, 870, 590, 110 }, (Color){ 165, 105, 65, 255 }, "Muelle Inferior"},
     };
     const int nDecoZonaOeste = sizeof(decoracionZonaOeste) / sizeof(decoracionZonaOeste[0]);
 
@@ -509,9 +513,9 @@ int main(void)
 
     ZonaIn zonasinZonaEste[] = {
         // Arriba -> Zona Norte
-        { {  480,    0, 240,  60 }, YELLOW, "Salida Norte",  ZONA_NORTE,   {  600, 1450 } }, // ZONA_NORTE
+        { {  480,    0, 240,  60 }, YELLOW, "Salida Norte",  ZONA_NORTE,   {  1475, 530 } }, // ZONA_NORTE
         // Abajo -> Zona Sur
-        { {  480, 1540, 240,  60 }, YELLOW, "Salida Sur",    ZONA_SUR,     {  600,  120 } }, // ZONA_SUR
+        { {  480, 1540, 240,  60 }, YELLOW, "Salida Sur",    ZONA_SUR,     {  1475,  540 } }, // ZONA_SUR
         // Izquierda -> Ciudad
         { {    0,  740,  60, 140 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD,  { 2280,  785 } }, // ZONA_CIUDAD
         // Derecha -> Zona IJ
@@ -524,13 +528,13 @@ int main(void)
         { {  660,   0, 220, 60 }, YELLOW, "Salida II",       ZONA_NINGUNA,  {  750,  90 } }, // ZONA_II (LA ZONA ENTRE LA ZONA NORTE Y LA ZONA DEL INVESTIGADOR)
 
         // Abajo -> Ciudad
-        { {  660, 1020, 220, 60}, YELLOW, "Salida Ciudad",   ZONA_CIUDAD,   {  750, 940 } }, // ZONA_CIUDAD 
+        { {  660, 1020, 220, 60}, YELLOW, "Salida Ciudad",   ZONA_CIUDAD,   {  1180, 85 } }, // ZONA_CIUDAD 
 
         // Izquierda -> Zona Oeste
-        { {  0,  420,  60, 260}, YELLOW, "Salida Oeste",     ZONA_OESTE,    {   90, 525 } }, // ZONA_OESTE
+        { {  0,  420,  60, 260}, YELLOW, "Salida Oeste",     ZONA_OESTE,    {   870, 85 } }, // ZONA_OESTE
 
         // Derecha -> Zona Este
-        { { 1540, 420, 60, 260}, YELLOW, "Salida Este",      ZONA_ESTE,     { 1460, 525 } }, // ZONA ESTE
+        { { 1540, 420, 60, 260}, YELLOW, "Salida Este",      ZONA_ESTE,     { 580, 85 } }, // ZONA ESTE
     };
     const int nzZonaNorte = sizeof(zonasinZonaNorte) / sizeof(zonasinZonaNorte[0]);
         
@@ -538,11 +542,11 @@ int main(void)
         // Arriba -> Zona Norte
         { { 760, 0, 260, 60 }, YELLOW, "Salida Norte", ZONA_NORTE, { 85, 530 } },
 
-        // Abajo -> Zona Sur
-        { { 1140, 620, 60, 260 }, YELLOW, "Salida Sur", ZONA_SUR, { 85, 780 } }, 
+        // Abajo -> Zona Ciudad
+        { { 1140, 620, 60, 260 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 85, 780 } }, 
 
-        // Derecha -> Zona Ciudad
-        { { 760, 1540, 260, 60 }, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 580, 85 } },
+        // Derecha -> Zona Sur
+        { { 760, 1540, 260, 60 }, YELLOW, "Salida Sur", ZONA_SUR, { 85, 540 } },
     };
     const int nzZonaOeste = sizeof(zonasinZonaOeste) / sizeof(zonasinZonaOeste[0]);
 
@@ -551,10 +555,10 @@ int main(void)
         { {  680,   0, 240,  60}, YELLOW, "Salida Ciudad", ZONA_CIUDAD, { 1180, 1475 } },
 
         // Izquierda -> Zona Oeste
-        { {    0, 400,  60, 320}, YELLOW, "Salida Oeste", ZONA_OESTE, { 870, 1475 } },
+        { {    0, 440,  60, 240}, YELLOW, "Salida Oeste", ZONA_OESTE, { 870, 1475 } },
 
         // Derecha -> Zona Este
-        { { 1540, 400,  60, 320}, YELLOW, "Salida Este", ZONA_ESTE, { 580, 1475 } },
+        { { 1540, 440,  60, 240}, YELLOW, "Salida Este", ZONA_ESTE, { 580, 1475 } },
     };
     const int nzZonaSur = sizeof(zonasinZonaSur) / sizeof(zonasinZonaSur[0]);
 
@@ -578,7 +582,7 @@ int main(void)
                           edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda},
         [ZONA_ESTE] = { ZONA_ESTE, "Zona Este", 1200,  1600, (Color){ 185, 185, 185, 255},
                         edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste},
-        [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1200, (Color){ 170, 225, 45, 255},
+        [ZONA_NORTE] = {ZONA_NORTE, "Zona Norte", 1600, 1080, (Color){ 170, 225, 45, 255},
                         edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaNorte, zonasinZonaNorte, nzZonaNorte},
         [ZONA_OESTE] = {ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){235, 222, 168, 255 },
                         edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste},
