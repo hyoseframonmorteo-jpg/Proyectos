@@ -1,22 +1,36 @@
 #ifndef Zonas_h
 #define Zonas_h
 
-#include "raylib.h" 
+#include "raylib.h"
 #include <stddef.h>
 
-// Estructura de zonas y entidades del mapa
-
+// Representa un obstáculo sólido o elemento decorativo rectangular en el mapa
 typedef struct Edificio {
     Rectangle rect;
     Color color;
     const char *nombre;
 } Edificio;
 
-// Numero de cada zona = su posicion en el arreglo mapa[]
-// Para agregar una zona se pone antes del TOTAL_ZONAS
+// Define el comportamiento o función asignada a un NPC al terminar su diálogo
+typedef enum RolNpc {
+    NPC_NORMAL = 0,
+    NPC_TIENDA,
+    NPC_PRUEBA_ENCUENTRO
+} RolNpc;
 
+// Contiene la posición, apariencia, diálogo y rol de un NPC en una zona
+typedef struct NpcMundo {
+    Rectangle rect;
+    Color color;
+    const char *nombre;
+    const char *lineas[3];
+    int numLineas;
+    RolNpc rol;
+} NpcMundo;
+
+// Identificadores de zonas del mundo; cada valor corresponde a su índice en mapa[]
 typedef enum IdZona {
-    ZONA_NINGUNA = -1,   // "sin destino": una zona de interaccion que todavia no lleva a ningun lado
+    ZONA_NINGUNA = -1,
     ZONA_CIUDAD,
     ZONA_GREMIO,
     ZONA_CASA,
@@ -26,37 +40,40 @@ typedef enum IdZona {
     ZONA_NORTE,
     ZONA_OESTE,
     ZONA_SUR,
-    TOTAL_ZONAS          // siempre al final: como cuenta desde 0, su valor es la cantidad de zonas
+    TOTAL_ZONAS
 } IdZona;
 
-// Zona de interaccion: NO bloquea al jugador (no es una pared), solo sirve para saber si la esta tocando.
-// Ademas es una ARISTA del grafo: sabe a que zona lleva y donde aparece el jugador alli.
-
+// Representa un área interactiva o transición entre zonas del grafo del mapa
 typedef struct ZonaIn {
     Rectangle rect;
     Color color;
     const char *nombre;
-    int zonaDestino;    // numero de la zona a la que lleva (ZONA_NINGUNA si no cambia de zona)
-    Vector2 spawnPos;   // donde aparece el jugador en la zona destino (esquina superior izquierda del jugador)
+    int zonaDestino;
+    Vector2 spawnPos;
 } ZonaIn;
 
-// Una zona completa del juego = un NODO del grafo
-
+// Representa un nodo del grafo del mapa con sus dimensiones, geometría y entidades
 typedef struct NodoMapa {
-    int id;                           // numero de la zona; coincide con su posicion en mapa[]
+    int id;
     const char *nombre;
-    int ancho, alto;                  // tamaño de esta zona (cada zona tiene su propio mundo)
+    int ancho, alto;
     Color suelo;
-    const Edificio *obstaculos;       int numObstaculos;          // objetos SOLIDOS
-    const Edificio *decoracion;       int numDecoracion;          // objetos sin colision
-    const ZonaIn *zonasInteraccion;   int numZonasInteraccion;    // las aristas que salen de esta zona
+    const Edificio *obstaculos;       int numObstaculos;
+    const Edificio *decoracion;       int numDecoracion;
+    const ZonaIn *zonasInteraccion;   int numZonasInteraccion;
+    const NpcMundo *npcs;             int numNpcs;
 } NodoMapa;
 
-#define CIUDAD_ANCHO       2400     // tamaño de la ciudad (mas grande que la pantalla)
+// Dimensiones base de la zona principal de la ciudad en píxeles
+#define CIUDAD_ANCHO       2400
 #define CIUDAD_ALTO        1600
 
 extern NodoMapa mapa[TOTAL_ZONAS];
+
+// Inicializa todos los nodos del arreglo global mapa[]
 void InicializarMapa(void);
-void DibujarZonaMapa(const NodoMapa *Nodo);
+
+// Dibuja el fondo, cuadrícula, decoración, obstáculos, NPCs y zonas interactivas de un nodo
+void DibujarZonaMapa(const NodoMapa *nodo);
 
 #endif
