@@ -382,30 +382,82 @@ ZonaIn zonasinZonaSur[] = {
 };
 const int nzZonaSur = sizeof(zonasinZonaSur) / sizeof(zonasinZonaSur[0]);
 
+// Tablas de aparición de criaturas por cada zona exterior
+static const EntradaAparicion ENTRADAS_ESTE[] = {
+    { ESPECIE_SLIME,  45 },
+    { ESPECIE_GOBLIN, 40 },
+    { ESPECIE_HADA,   15 }
+};
+
+static const EntradaAparicion ENTRADAS_NORTE[] = {
+    { ESPECIE_SLIME,  60 },
+    { ESPECIE_GOBLIN, 30 },
+    { ESPECIE_HADA,   10 }
+};
+
+static const EntradaAparicion ENTRADAS_OESTE[] = {
+    { ESPECIE_SLIME,  50 },
+    { ESPECIE_GOBLIN, 35 },
+    { ESPECIE_HADA,   15 }
+};
+
+static const EntradaAparicion ENTRADAS_SUR[] = {
+    { ESPECIE_SLIME,  35 },
+    { ESPECIE_GOBLIN, 45 },
+    { ESPECIE_HADA,   20 }
+};
+
 // Arreglo global de nodos que conforma el grafo de zonas
 NodoMapa mapa[TOTAL_ZONAS] = { 0 };
 
 // Carga en mapa[] la configuración completa de cada zona del juego
 void InicializarMapa(void)
 {
-    mapa[ZONA_CIUDAD] = (NodoMapa){ ZONA_CIUDAD, "Ciudad", CIUDAD_ANCHO, CIUDAD_ALTO, (Color){ 214, 200, 160, 255 },
-        edificios, n, decoracion, nDeco, zonasin, nz, NULL, 0 };
-    mapa[ZONA_GREMIO] = (NodoMapa){ ZONA_GREMIO, "Interior del Gremio", 1200, 700, (Color){ 120, 90, 60, 255 },
-        edificiosGremio, nGremio, decoracionGremio, nDecoGremio, zonasinGremio, nzGremio, npcsGremio, nNpcsGremio };
-    mapa[ZONA_CASA] = (NodoMapa){ ZONA_CASA, "Interior de la Casa", 1200, 700, (Color){ 120, 90, 60, 255 },
-        edificiosCasa, nCasa, decoracionCasa, nDecoCasa, zonasinCasa, nzCasa, NULL, 0 };
-    mapa[ZONA_POSADA] = (NodoMapa){ ZONA_POSADA, "Interior de la Posada", 1200, 700, (Color){ 120, 90, 60, 255 },
-        edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada, NULL, 0 };
-    mapa[ZONA_TIENDA] = (NodoMapa){ ZONA_TIENDA, "Interior de la Tienda", 1200, 700, (Color){ 120, 90, 60, 255 },
-        edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda, npcsTienda, nNpcsTienda };
-    mapa[ZONA_ESTE] = (NodoMapa){ ZONA_ESTE, "Zona Este", 1200, 1600, (Color){ 185, 185, 185, 255 },
-        edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste, npcsZonaEste, nNpcsZonaEste };
-    mapa[ZONA_NORTE] = (NodoMapa){ ZONA_NORTE, "Zona Norte", 1600, 1080, (Color){ 170, 225, 45, 255 },
-        edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaNorte, zonasinZonaNorte, nzZonaNorte, NULL, 0 };
-    mapa[ZONA_OESTE] = (NodoMapa){ ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){ 235, 222, 168, 255 },
-        edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste, NULL, 0 };
-    mapa[ZONA_SUR] = (NodoMapa){ ZONA_SUR, "Zona Sur", 1600, 1200, WHITE,
-        edificiosZonaSur, nZonaSur, decoracionZonaSur, nDecoZonaSur, zonasinZonaSur, nzZonaSur, NULL, 0 };
+    mapa[ZONA_CIUDAD] = (NodoMapa){
+        ZONA_CIUDAD, "Ciudad", CIUDAD_ANCHO, CIUDAD_ALTO, (Color){ 214, 200, 160, 255 },
+        edificios, n, decoracion, nDeco, zonasin, nz, NULL, 0,
+        false, { NULL, 0 }
+    };
+    mapa[ZONA_GREMIO] = (NodoMapa){
+        ZONA_GREMIO, "Interior del Gremio", 1200, 700, (Color){ 120, 90, 60, 255 },
+        edificiosGremio, nGremio, decoracionGremio, nDecoGremio, zonasinGremio, nzGremio, npcsGremio, nNpcsGremio,
+        false, { NULL, 0 }
+    };
+    mapa[ZONA_CASA] = (NodoMapa){
+        ZONA_CASA, "Interior de la Casa", 1200, 700, (Color){ 120, 90, 60, 255 },
+        edificiosCasa, nCasa, decoracionCasa, nDecoCasa, zonasinCasa, nzCasa, NULL, 0,
+        false, { NULL, 0 }
+    };
+    mapa[ZONA_POSADA] = (NodoMapa){
+        ZONA_POSADA, "Interior de la Posada", 1200, 700, (Color){ 120, 90, 60, 255 },
+        edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada, NULL, 0,
+        false, { NULL, 0 }
+    };
+    mapa[ZONA_TIENDA] = (NodoMapa){
+        ZONA_TIENDA, "Interior de la Tienda", 1200, 700, (Color){ 120, 90, 60, 255 },
+        edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda, npcsTienda, nNpcsTienda,
+        false, { NULL, 0 }
+    };
+    mapa[ZONA_ESTE] = (NodoMapa){
+        ZONA_ESTE, "Zona Este", 1200, 1600, (Color){ 185, 185, 185, 255 },
+        edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste, npcsZonaEste, nNpcsZonaEste,
+        true, { ENTRADAS_ESTE, 3 }
+    };
+    mapa[ZONA_NORTE] = (NodoMapa){
+        ZONA_NORTE, "Zona Norte", 1600, 1080, (Color){ 170, 225, 45, 255 },
+        edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaNorte, zonasinZonaNorte, nzZonaNorte, NULL, 0,
+        true, { ENTRADAS_NORTE, 3 }
+    };
+    mapa[ZONA_OESTE] = (NodoMapa){
+        ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){ 235, 222, 168, 255 },
+        edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste, NULL, 0,
+        true, { ENTRADAS_OESTE, 3 }
+    };
+    mapa[ZONA_SUR] = (NodoMapa){
+        ZONA_SUR, "Zona Sur", 1600, 1200, WHITE,
+        edificiosZonaSur, nZonaSur, decoracionZonaSur, nDecoZonaSur, zonasinZonaSur, nzZonaSur, NULL, 0,
+        true, { ENTRADAS_SUR, 3 }
+    };
 }
 
 // Renderiza en el espacio de mundo las capas de una zona recibida en nodo

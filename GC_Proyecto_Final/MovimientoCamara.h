@@ -53,8 +53,8 @@ void ResolverEjeX(Rectangle *cuerpo, float dx, const Edificio *edificios, int n)
 // Resuelve colisiones verticales de cuerpo contra los n edificios dados
 void ResolverEjeY(Rectangle *cuerpo, float dy, const Edificio *edificios, int n);
 
-// Actualiza posición del jugador, colisiones, seguimiento de cámara y estado de disparo
-void ActualizarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMapa *nodo, float dt, bool *releaseAction);
+// Actualiza posición del jugador, colisiones, seguimiento de cámara, disparo y distancia recorrida
+void ActualizarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMapa *nodo, float dt, bool *releaseAction, float *distanciaRecorrida);
 
 // Coloca al jugador en nuevaPos y centra la cámara dentro de los límites de nodo
 void ReposicionarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMapa *nodo, Vector2 nuevaPos);

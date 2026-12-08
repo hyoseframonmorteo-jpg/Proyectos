@@ -166,10 +166,13 @@ void ReposicionarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const Nodo
     LimitarCamara(camara, nodo);
 }
 
-// Avanza el jugador según dt, resuelve colisiones y actualiza camara y releaseAction
-void ActualizarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMapa *nodo, float dt, bool *releaseAction)
+// Avanza el jugador según dt, resuelve colisiones y actualiza camara, releaseAction y distanciaRecorrida
+void ActualizarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMapa *nodo, float dt, bool *releaseAction, float *distanciaRecorrida)
 {
     gamepadIndex = 0;
+
+    float xAntes = jugador->x;
+    float yAntes = jugador->y;
 
     float dx = 0.0f;
     float dy = 0.0f;
@@ -216,6 +219,11 @@ void ActualizarJugadorYCamara(Rectangle *jugador, Camera2D *camara, const NodoMa
     if (jugador->y > nodo->alto - jugador->height)
     {
         jugador->y = nodo->alto - jugador->height;
+    }
+
+    if (distanciaRecorrida != NULL)
+    {
+        *distanciaRecorrida = hypotf(jugador->x - xAntes, jugador->y - yAntes);
     }
 
     Vector2 centro = { jugador->x + jugador->width / 2.0f, jugador->y + jugador->height / 2.0f };

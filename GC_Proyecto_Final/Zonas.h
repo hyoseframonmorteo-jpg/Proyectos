@@ -2,6 +2,7 @@
 #define Zonas_h
 
 #include "raylib.h"
+#include "sistemas.h"
 #include <stddef.h>
 
 // Representa un obstáculo sólido o elemento decorativo rectangular en el mapa
@@ -52,7 +53,7 @@ typedef struct ZonaIn {
     Vector2 spawnPos;
 } ZonaIn;
 
-// Representa un nodo del grafo del mapa con sus dimensiones, geometría y entidades
+// Representa un nodo del grafo del mapa con sus dimensiones, geometría, NPCs y encuentros
 typedef struct NodoMapa {
     int id;
     const char *nombre;
@@ -62,6 +63,8 @@ typedef struct NodoMapa {
     const Edificio *decoracion;       int numDecoracion;
     const ZonaIn *zonasInteraccion;   int numZonasInteraccion;
     const NpcMundo *npcs;             int numNpcs;
+    bool permiteEncuentros;
+    TablaAparicion tablaEncuentros;
 } NodoMapa;
 
 // Dimensiones base de la zona principal de la ciudad en píxeles
