@@ -65,6 +65,7 @@ typedef struct NodoMapa {
     const NpcMundo *npcs;             int numNpcs;
     bool permiteEncuentros;
     TablaAparicion tablaEncuentros;
+    const Rectangle *zonasSeguras;    int numZonasSeguras;
 } NodoMapa;
 
 // Dimensiones base de la zona principal de la ciudad en píxeles

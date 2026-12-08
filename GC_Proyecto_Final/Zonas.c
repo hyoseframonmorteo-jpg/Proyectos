@@ -87,7 +87,7 @@ Edificio edificiosGremio[] = {
     { { 918, 420,  44,  38 }, BEIGE,     "Silla Der Arriba" },
     { { 918, 582,  44,  38 }, BEIGE,     "Silla Der Abajo" },
     { { 835, 498,  42,  44 }, BEIGE,     "Silla Der Izq" },
-    { { 1003, 498, 42,  44 }, BEIGE,     "Silla Der Der" },
+    { { 1003, 498,  42,  44 }, BEIGE,     "Silla Der Der" },
 };
 const int nGremio = sizeof(edificiosGremio) / sizeof(edificiosGremio[0]);
 
@@ -407,6 +407,38 @@ static const EntradaAparicion ENTRADAS_SUR[] = {
     { ESPECIE_HADA,   20 }
 };
 
+// Áreas seguras (caminos y muelles) donde no ocurren encuentros aleatorios
+static const Rectangle CAMINOS_ESTE[] = {
+    { 480,  60, 240, 680 },
+    { 480, 880, 240, 660 },
+    {  60, 740, 420, 140 },
+    { 480, 740, 240, 140 },
+    { 720, 740, 420, 140 }
+};
+static const int nCaminosEste = sizeof(CAMINOS_ESTE) / sizeof(CAMINOS_ESTE[0]);
+
+static const Rectangle CAMINOS_NORTE[] = {
+    {  60, 420, 1480, 260 },
+    { 660,  60,  220, 360 },
+    { 660, 680,  220, 340 }
+};
+static const int nCaminosNorte = sizeof(CAMINOS_NORTE) / sizeof(CAMINOS_NORTE[0]);
+
+static const Rectangle CAMINOS_OESTE[] = {
+    { 760,   0, 440, 1600 },
+    { 170, 490, 590,  110 },
+    { 170, 870, 590,  110 }
+};
+static const int nCaminosOeste = sizeof(CAMINOS_OESTE) / sizeof(CAMINOS_OESTE[0]);
+
+static const Rectangle CAMINOS_SUR[] = {
+    {  60, 440, 1480, 240 },
+    { 680,  60,  240, 380 },
+    { 270, 760,  320, 210 },
+    { 650, 760,  320, 210 }
+};
+static const int nCaminosSur = sizeof(CAMINOS_SUR) / sizeof(CAMINOS_SUR[0]);
+
 // Arreglo global de nodos que conforma el grafo de zonas
 NodoMapa mapa[TOTAL_ZONAS] = { 0 };
 
@@ -416,47 +448,47 @@ void InicializarMapa(void)
     mapa[ZONA_CIUDAD] = (NodoMapa){
         ZONA_CIUDAD, "Ciudad", CIUDAD_ANCHO, CIUDAD_ALTO, (Color){ 214, 200, 160, 255 },
         edificios, n, decoracion, nDeco, zonasin, nz, NULL, 0,
-        false, { NULL, 0 }
+        false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_GREMIO] = (NodoMapa){
         ZONA_GREMIO, "Interior del Gremio", 1200, 700, (Color){ 120, 90, 60, 255 },
         edificiosGremio, nGremio, decoracionGremio, nDecoGremio, zonasinGremio, nzGremio, npcsGremio, nNpcsGremio,
-        false, { NULL, 0 }
+        false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_CASA] = (NodoMapa){
         ZONA_CASA, "Interior de la Casa", 1200, 700, (Color){ 120, 90, 60, 255 },
         edificiosCasa, nCasa, decoracionCasa, nDecoCasa, zonasinCasa, nzCasa, NULL, 0,
-        false, { NULL, 0 }
+        false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_POSADA] = (NodoMapa){
         ZONA_POSADA, "Interior de la Posada", 1200, 700, (Color){ 120, 90, 60, 255 },
         edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada, NULL, 0,
-        false, { NULL, 0 }
+        false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_TIENDA] = (NodoMapa){
         ZONA_TIENDA, "Interior de la Tienda", 1200, 700, (Color){ 120, 90, 60, 255 },
         edificiosTienda, nTienda, decoracionTienda, nDecoTienda, zonasinTienda, nzTienda, npcsTienda, nNpcsTienda,
-        false, { NULL, 0 }
+        false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_ESTE] = (NodoMapa){
         ZONA_ESTE, "Zona Este", 1200, 1600, (Color){ 185, 185, 185, 255 },
         edificiosZonaEste, nZonaEste, decoracionZonaEste, nDecoZonaEste, zonasinZonaEste, nzZonaEste, npcsZonaEste, nNpcsZonaEste,
-        true, { ENTRADAS_ESTE, 3 }
+        true, { ENTRADAS_ESTE, 3 }, CAMINOS_ESTE, nCaminosEste
     };
     mapa[ZONA_NORTE] = (NodoMapa){
         ZONA_NORTE, "Zona Norte", 1600, 1080, (Color){ 170, 225, 45, 255 },
         edificiosZonaNorte, nZonaNorte, decoracionZonaNorte, nDecoZonaNorte, zonasinZonaNorte, nzZonaNorte, NULL, 0,
-        true, { ENTRADAS_NORTE, 3 }
+        true, { ENTRADAS_NORTE, 3 }, CAMINOS_NORTE, nCaminosNorte
     };
     mapa[ZONA_OESTE] = (NodoMapa){
         ZONA_OESTE, "Zona Oeste", 1200, 1600, (Color){ 235, 222, 168, 255 },
         edificiosZonaOeste, nZonaOeste, decoracionZonaOeste, nDecoZonaOeste, zonasinZonaOeste, nzZonaOeste, NULL, 0,
-        true, { ENTRADAS_OESTE, 3 }
+        true, { ENTRADAS_OESTE, 3 }, CAMINOS_OESTE, nCaminosOeste
     };
     mapa[ZONA_SUR] = (NodoMapa){
         ZONA_SUR, "Zona Sur", 1600, 1200, WHITE,
         edificiosZonaSur, nZonaSur, decoracionZonaSur, nDecoZonaSur, zonasinZonaSur, nzZonaSur, NULL, 0,
-        true, { ENTRADAS_SUR, 3 }
+        true, { ENTRADAS_SUR, 3 }, CAMINOS_SUR, nCaminosSur
     };
 }
 

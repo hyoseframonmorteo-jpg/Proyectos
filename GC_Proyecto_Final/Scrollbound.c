@@ -60,6 +60,31 @@ typedef struct Juego {
 // Coordenada inicial del jugador dentro de la ciudad
 static const Vector2 INICIO_JUGADOR = { 1180.0f, 1000.0f };
 
+// Indica si una zona corresponde a una salida exterior de la ciudad
+static bool EsZonaExterior(int zona)
+{
+    return (zona == ZONA_NORTE || zona == ZONA_SUR || zona == ZONA_ESTE || zona == ZONA_OESTE);
+}
+
+// Indica si el rectángulo de pies del jugador está sobre algún camino o área segura
+static bool EnZonaSegura(const NodoMapa *nodo, Rectangle cajaPies)
+{
+    if (nodo == NULL || nodo->zonasSeguras == NULL || nodo->numZonasSeguras <= 0)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < nodo->numZonasSeguras; i++)
+    {
+        if (CheckCollisionRecs(cajaPies, nodo->zonasSeguras[i]))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 // Establece un mensaje temporal en pantalla durante tres segundos
 static void Aviso(Juego *j, const char *texto)
 {
@@ -478,8 +503,10 @@ int main(void)
                 float distanciaRecorrida = 0.0f;
                 ActualizarJugadorYCamara(&j->jugador, &j->camara, nodo, dt, &j->releaseAction, &distanciaRecorrida);
 
-                // Evalúa encuentros aleatorios únicamente en zonas exteriores que los permitan
-                if (j->zonaActual != ZONA_CIUDAD && nodo->permiteEncuentros && distanciaRecorrida > 0.0f)
+                Rectangle caja = HitboxPies(j->jugador);
+
+                // Evalúa encuentros aleatorios solo fuera de caminos y áreas seguras
+                if (j->zonaActual != ZONA_CIUDAD && nodo->permiteEncuentros && distanciaRecorrida > 0.0f && !EnZonaSegura(nodo, caja))
                 {
                     if (EncuentrosAvanzar(&j->encuentros, distanciaRecorrida, &j->rng))
                     {
@@ -544,8 +571,6 @@ int main(void)
                     AlternarControles(&j->actionSet);
                 }
 
-                Rectangle caja = HitboxPies(j->jugador);
-
                 // Detecta NPCs cercanos y abre su diálogo al pulsar la tecla de interacción
                 for (int i = 0; i < nodo->numNpcs; i++)
                 {
@@ -573,7 +598,7 @@ int main(void)
                     break;
                 }
 
-                // Evalúa colisión con zonas interactivas y valida requisitos para salir de la ciudad
+                // Evalúa colisión con zonas interactivas y permite entrar a edificios de la ciudad libremente
                 for (int i = 0; i < nodo->numZonasInteraccion; i++)
                 {
                     if (CheckCollisionRecs(caja, nodo->zonasInteraccion[i].rect))
@@ -586,12 +611,12 @@ int main(void)
 
                             if (zi->zonaDestino != ZONA_NINGUNA)
                             {
-                                bool saleDeCiudad = (j->zonaActual == ZONA_CIUDAD && zi->zonaDestino != ZONA_CIUDAD);
+                                bool saleAExterior = (j->zonaActual == ZONA_CIUDAD && EsZonaExterior(zi->zonaDestino));
                                 bool tienePergamino = (j->banderas[BANDERA_PRIMER_PERGAMINO] != 0);
 
-                                if (saleDeCiudad && !tienePergamino)
+                                if (saleAExterior && !tienePergamino)
                                 {
-                                    Aviso(j, "Debes obtener el primer pergamino en la tienda antes de salir de la ciudad.");
+                                    Aviso(j, "Debes obtener el primer pergamino en la tienda antes de salir a zonas exteriores.");
                                     break;
                                 }
 
