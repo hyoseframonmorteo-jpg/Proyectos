@@ -16,7 +16,9 @@ typedef struct Edificio {
 typedef enum RolNpc {
     NPC_NORMAL = 0,
     NPC_TIENDA,
-    NPC_PRUEBA_ENCUENTRO
+    NPC_POSADA_CURAR,
+    NPC_PRUEBA_ENCUENTRO,
+    NPC_PRUEBA_COMBATE
 } RolNpc;
 
 // Contiene la posición, apariencia, diálogo y rol de un NPC en una zona

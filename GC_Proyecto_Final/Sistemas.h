@@ -170,6 +170,15 @@ bool ColeccionAlternarEquipo(Coleccion *col, int idx);
 // Devuelve true si la criatura en idx pertenece actualmente al equipo activo
 bool ColeccionEnEquipo(const Coleccion *col, int idx);
 
+// Restaura los puntos de salud de todas las criaturas en la colección
+void ColeccionCurarTodo(Coleccion *col);
+
+// Cura en cantidad puntos de salud a la criatura indicada y devuelve true si hubo efecto
+bool CriaturaCurar(Criatura *c, int cantidad);
+
+// Calcula el daño físico infligido por atacante sobre defensor usando rng
+int CalcularDanioCombate(const Criatura *atacante, const Criatura *defensor, Rng *rng);
+
 // Calcula la probabilidad de capturar a salvaje usando un pergamino
 float ProbabilidadCaptura(const Criatura *salvaje, int pergaminos);
 

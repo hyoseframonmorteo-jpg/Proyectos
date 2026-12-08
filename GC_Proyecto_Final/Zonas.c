@@ -97,10 +97,10 @@ Edificio decoracionGremio[] = {
 };
 const int nDecoGremio = sizeof(decoracionGremio) / sizeof(decoracionGremio[0]);
 
-// NPCs ubicados en el interior del gremio
+// NPCs ubicados detrás del mostrador en el interior del gremio
 static const NpcMundo npcsGremio[] = {
     {
-        { 530, 215, 40, 40 },
+        { 530, 80, 40, 40 },
         BLUE,
         "Encargado del Gremio",
         {
@@ -114,12 +114,13 @@ static const NpcMundo npcsGremio[] = {
 };
 static const int nNpcsGremio = sizeof(npcsGremio) / sizeof(npcsGremio[0]);
 
-// Obstáculos sólidos del interior de la casa
+// Obstáculos sólidos del interior de la casa, incluyendo la cama arriba a la derecha
 Edificio edificiosCasa[] = {
     { {  0,   0, 580,  85 }, DARKBROWN, "Muebles cocina" },
     { {  0, 200, 440,  70 }, BROWN,     "Barra" },
     { { 590,   0,  45, 285 }, DARKGRAY,  "Pared" },
     { { 720, 215, 480,  55 }, DARKGRAY,  "Pared" },
+    { { 950,  50, 140,  90 }, (Color){ 170, 75, 75, 255 }, "Cama" },
     { { 155, 360,  80, 175 }, BROWN,     "Mesa" },
     { { 100, 385,  40,  45 }, BEIGE,     "Silla" },
     { { 100, 460,  40,  55 }, BEIGE,     "Silla" },
@@ -156,6 +157,23 @@ Edificio decoracionPosada[] = {
 };
 const int nDecoPosada = sizeof(decoracionPosada) / sizeof(decoracionPosada[0]);
 
+// NPC ubicado detrás del mostrador en el interior de la posada
+static const NpcMundo npcsPosada[] = {
+    {
+        { 530, 115, 40, 40 },
+        BLUE,
+        "Posadero",
+        {
+            "Bienvenido a la posada.",
+            "Puedes descansar aqui para recuperar toda la salud de tu equipo.",
+            "Quieres que cure a tus criaturas ahora?"
+        },
+        3,
+        NPC_POSADA_CURAR
+    }
+};
+static const int nNpcsPosada = sizeof(npcsPosada) / sizeof(npcsPosada[0]);
+
 // Obstáculos sólidos del interior de la tienda
 Edificio edificiosTienda[] = {
     { {  430,   0,  60, 190 }, DARKBROWN, "Bloque Superior" },
@@ -173,10 +191,10 @@ Edificio decoracionTienda[] = {
 };
 const int nDecoTienda = sizeof(decoracionTienda) / sizeof(decoracionTienda[0]);
 
-// NPCs ubicados en el interior de la tienda
+// NPCs ubicados detrás del mostrador en el interior de la tienda
 static const NpcMundo npcsTienda[] = {
     {
-        { 580, 210, 40, 40 },
+        { 650, 65, 40, 40 },
         BLUE,
         "Tendero",
         {
@@ -223,18 +241,29 @@ Edificio decoracionZonaEste[] = {
 };
 const int nDecoZonaEste = sizeof(decoracionZonaEste) / sizeof(decoracionZonaEste[0]);
 
-// NPCs ubicados en la Zona Este
+// NPCs ubicados en la Zona Este para probar encuentros y combate por turnos
 static const NpcMundo npcsZonaEste[] = {
     {
         { 560, 680, 40, 40 },
         PURPLE,
-        "Explorador de Pruebas",
+        "Explorador de Encuentros",
         {
             "Este sendero es ideal para probar encuentros.",
             "Vamos a ver que sale por aqui."
         },
         2,
         NPC_PRUEBA_ENCUENTRO
+    },
+    {
+        { 640, 680, 40, 40 },
+        ORANGE,
+        "Entrenador de Combate",
+        {
+            "Listo para probar el combate por turnos?",
+            "En guardia!"
+        },
+        2,
+        NPC_PRUEBA_COMBATE
     }
 };
 static const int nNpcsZonaEste = sizeof(npcsZonaEste) / sizeof(npcsZonaEste[0]);
@@ -330,21 +359,22 @@ ZonaIn zonasinGremio[] = {
 };
 const int nzGremio = sizeof(zonasinGremio) / sizeof(zonasinGremio[0]);
 
-// Salidas del interior de la casa
+// Salidas y puntos interactivos (cama en cuarto superior derecho) del interior de la casa
 ZonaIn zonasinCasa[] = {
-    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255}, "Salida de la Casa", ZONA_CIUDAD, { 1900,1376 } },
+    { { 940, 145, 160, 40 }, (Color){ 120, 220, 255, 255 }, "Cama de la Casa", ZONA_NINGUNA, { 0, 0 } },
+    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255 }, "Salida de la Casa", ZONA_CIUDAD, { 1900, 1376 } },
 };
 const int nzCasa = sizeof(zonasinCasa) / sizeof(zonasinCasa[0]);
 
 // Salidas del interior de la posada
 ZonaIn zonasinPosada[] = {
-    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255}, "Salida de la Posada", ZONA_CIUDAD, { 460, 1376 } },
+    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255 }, "Salida de la Posada", ZONA_CIUDAD, { 460, 1376 } },
 };
 const int nzPosada = sizeof(zonasinPosada) / sizeof(zonasinPosada[0]);
 
 // Salidas del interior de la tienda
 ZonaIn zonasinTienda[] = {
-    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255}, "Salida de la Tienda", ZONA_CIUDAD, { 1900, 536 } },
+    { { 550, 640, 100, 60 }, (Color){ 255, 255, 0, 255 }, "Salida de la Tienda", ZONA_CIUDAD, { 1900, 536 } },
 };
 const int nzTienda = sizeof(zonasinTienda) / sizeof(zonasinTienda[0]);
 
@@ -462,7 +492,7 @@ void InicializarMapa(void)
     };
     mapa[ZONA_POSADA] = (NodoMapa){
         ZONA_POSADA, "Interior de la Posada", 1200, 700, (Color){ 120, 90, 60, 255 },
-        edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada, NULL, 0,
+        edificiosPosada, nPosada, decoracionPosada, nDecoPosada, zonasinPosada, nzPosada, npcsPosada, nNpcsPosada,
         false, { NULL, 0 }, NULL, 0
     };
     mapa[ZONA_TIENDA] = (NodoMapa){

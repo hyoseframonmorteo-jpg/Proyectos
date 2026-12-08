@@ -10,7 +10,7 @@
 // Catálogo de artículos disponibles para comprar en la tienda
 const ItemTienda TIENDA_ITEMS[] = {
     { "Pergamino de Captura", "Permite capturar criaturas en encuentros y desbloquea la salida.", 25, true, 1 },
-    { "Pocion Basica", "Restaura salud o apoya en expediciones fuera de la ciudad.", 15, false, 1 }
+    { "Pocion Basica", "Restaura 20 HP a una criatura en menu o combate.", 15, false, 1 }
 };
 const int NUM_TIENDA_ITEMS = sizeof(TIENDA_ITEMS) / sizeof(TIENDA_ITEMS[0]);
 
@@ -301,6 +301,55 @@ bool ColeccionAlternarEquipo(Coleccion *col, int idx)
     }
 
     return false;
+}
+
+// Restaura todos los puntos de salud de las criaturas almacenadas en col
+void ColeccionCurarTodo(Coleccion *col)
+{
+    if (col == NULL)
+    {
+        return;
+    }
+
+    for (int i = 0; i < col->total; i++)
+    {
+        col->lista[i].hp = col->lista[i].hpMax;
+    }
+}
+
+// Incrementa c->hp sin superar c->hpMax y devuelve true si se aplicó curación
+bool CriaturaCurar(Criatura *c, int cantidad)
+{
+    if (c == NULL || cantidad <= 0 || c->hp >= c->hpMax)
+    {
+        return false;
+    }
+
+    c->hp += cantidad;
+    if (c->hp > c->hpMax)
+    {
+        c->hp = c->hpMax;
+    }
+    return true;
+}
+
+// Calcula el daño de un ataque considerando ataque, defensa y una ligera variación aleatoria
+int CalcularDanioCombate(const Criatura *atacante, const Criatura *defensor, Rng *rng)
+{
+    if (atacante == NULL || defensor == NULL)
+    {
+        return 1;
+    }
+
+    int base = atacante->ataque - (defensor->defensa / 2);
+    if (base < 2)
+    {
+        base = 2;
+    }
+
+    int variacion = (rng != NULL) ? RngRango(rng, -1, 2) : 0;
+    int danio = base + variacion;
+    return (danio < 1) ? 1 : danio;
 }
 
 // Calcula la probabilidad acotada de éxito al lanzar un pergamino sobre salvaje
